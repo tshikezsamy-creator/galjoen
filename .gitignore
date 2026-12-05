@@ -1,0 +1,19 @@
+# Chain data and wallets. Never commit these.
+data/
+data-*/
+**/wallet.json
+wallet.json
+*.wallet.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
