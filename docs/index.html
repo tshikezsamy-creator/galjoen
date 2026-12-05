@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galjoen — run a node</title>
+  <meta name="description" content="Galjoen is experimental open-source software. GALJ is not for sale, has no monetary value, and is not an investment.">
+  <style>
+    :root {
+      --sea: #123f3a;
+      --sea-deep: #0c2c29;
+      --foam: #f4f0e6;
+      --paper: #fffdf8;
+      --ink: #1c2b28;
+      --muted: #4d635d;
+      --line: #d9d0c0;
+      --copper: #b85a32;
+      --kelp: #1f6f62;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 420px at 80% -10%, #1a5c54 0%, transparent 55%),
+        linear-gradient(180deg, var(--sea-deep) 0, var(--sea) 280px, var(--foam) 280px);
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--kelp); }
+    header a { color: #f3e2d4; }
+    header {
+      color: var(--foam);
+      padding: 36px 20px 28px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .mark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .mark svg { flex: none; }
+    h1 {
+      font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+      font-weight: 600;
+      font-size: 2.6rem;
+      letter-spacing: -0.03em;
+      margin: 0;
+      line-height: 1;
+    }
+    .species {
+      margin: 6px 0 0;
+      color: #d5ebe4;
+      font-size: 0.95rem;
+    }
+    .banner {
+      margin: 22px 0 0;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 253, 248, 0.35);
+      border-radius: 12px;
+      background: rgba(8, 28, 26, 0.35);
+      color: #fff;
+      font-size: 1.02rem;
+    }
+    main { padding: 8px 20px 64px; }
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 22px 8px;
+      margin: 0 0 16px;
+      box-shadow: 0 10px 30px rgba(18, 40, 36, 0.04);
+    }
+    h2 {
+      font-family: Palatino, "Palatino Linotype", Georgia, serif;
+      font-size: 1.45rem;
+      margin: 0 0 8px;
+    }
+    p { margin: 0 0 14px; }
+    ol { margin: 0 0 14px; padding-left: 1.2rem; }
+    li { margin: 0 0 10px; }
+    code, pre {
+      font-family: "SFMono-Regular", ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+    }
+    pre {
+      background: var(--sea-deep);
+      color: #f3f7f4;
+      padding: 14px 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      line-height: 1.45;
+      margin: 0 0 14px;
+    }
+    .facts {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 16px;
+      font-size: 0.95rem;
+    }
+    .facts th, .facts td {
+      text-align: left;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .facts th {
+      width: 38%;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .seed {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f3e2d8;
+      color: var(--copper);
+      font-weight: 700;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="mark">
+        <svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true">
+          <path fill="#f4f0e6" d="M6 20c8-10 22-14 36-10 4 1 8 3 10 6-6 1-10 4-10 8s4 7 10 8c-2 3-6 5-10 6C28 42 14 36 6 24c3 0 5-1 6-4-1-1-3-1-6 0z"/>
+          <circle cx="40" cy="16" r="1.6" fill="#123f3a"/>
+          <path fill="#d7ebe4" d="M50 18c6 0 10-3 14-6-4 4-6 6-6 8s2 4 6 8c-4-3-8-6-14-6v-4z"/>
+        </svg>
+        <div>
+          <h1>Galjoen</h1>
+          <p class="species">GALJ · Dichistius capensis · a small proof-of-work network · <a href="https://github.com/tshikezsamy-creator/galjoen">GitHub</a></p>
+        </div>
+      </div>
+      <p class="banner">Experimental open-source software; GALJ is not for sale, has no monetary value, and is not an investment.</p>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section>
+        <h2>What this is</h2>
+        <p>Galjoen is open-source software that runs a proof-of-work chain on a computer you control. The coin on that chain is also called Galjoen, ticker GALJ, after South Africa's national fish. Country code in the genesis block: ZA.</p>
+        <p>Block 0 pays nobody. There is no premine and no faucet. New coins are created only as a mining reward: 100 GALJ per block, halved every 100,000 blocks, up to 19,999,999.989 GALJ. Nodes talk on TCP port 9473, check each block, and pass transfers around. A local HTTP API on port 9474 lets you read the chain and submit a transfer you sign yourself.</p>
+        <p>There is no exchange in this project. Nothing here is an offer to sell GALJ.</p>
+      </section>
+      <section>
+        <h2>Join</h2>
+        <p>The public seed is <span class="seed">SEED_ADDRESS:9473</span>. Replace <code>SEED_ADDRESS</code> with the host published with the source if this page still shows the placeholder.</p>
+        <ol>
+          <li>Install Python 3.10 or newer. On Windows, the <code>py</code> launcher is enough.</li>
+          <li>Clone <a href="https://github.com/tshikezsamy-creator/galjoen">github.com/tshikezsamy-creator/galjoen</a> and open a terminal in that folder.</li>
+          <li>Create a virtualenv, install the one dependency, and start a node pointed at the seed.</li>
+        </ol>
+        <p>macOS and Linux:</p>
+        <pre>git clone https://github.com/tshikezsamy-creator/galjoen.git
+cd galjoen
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m galjoen --seeds SEED_ADDRESS:9473</pre>
+        <p>Windows, from the cloned folder:</p>
+        <pre>py -3 -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements.txt
+python -m galjoen --seeds SEED_ADDRESS:9473</pre>
+        <p>Mining is on by default. The first reward goes to a new address stored only in <code>data/wallet.json</code> on your machine. That file is the private key. Keep it. It is not in the source, and you should not send it to anyone.</p>
+        <p>Check the balance, then send coins to another address you control. Both commands talk to your own computer, not to the seed:</p>
+        <pre>curl -s http://127.0.0.1:9474/wallet
+curl -s http://127.0.0.1:9474/balance/YOUR_64_HEX_ADDRESS
+curl -s -X POST http://127.0.0.1:9474/tx \
+  -H "Content-Type: application/json" \
+  -d "{\"to\":\"THEIR_64_HEX_ADDRESS\",\"amount\":\"1\",\"fee\":\"0.01\"}"</pre>
+        <p>The transfer is confirmed when a later block includes it. <code>GET /tx/&lt;id&gt;</code> reports <code>"confirmed": true</code>.</p>
+        <p>If other people should dial your node, forward TCP 9473 only and start with <code>--public-addr YOUR.PUBLIC.IP:9473</code>. Leave 9474 on this computer. The API binds to 127.0.0.1 unless you change that on purpose.</p>
+      </section>
+      <section>
+        <h2>Rules that do not change</h2>
+        <table class="facts">
+          <tr><th>Network</th><td>galjoen-fair-1</td></tr>
+          <tr><th>Chain id</th><td><code>f539db5aa23b1e66454e383435a7f697dd47c94992ce526ddfac78854d97ee91</code></td></tr>
+          <tr><th>Block reward</th><td>100 GALJ, halved every 100,000 blocks</td></tr>
+          <tr><th>Max supply</th><td>19,999,999.989 GALJ, all from mining</td></tr>
+          <tr><th>Peer port</th><td>TCP 9473</td></tr>
+          <tr><th>API</th><td>127.0.0.1:9474</td></tr>
+        </table>
+        <p><code>GET http://127.0.0.1:9474/info</code> should show this chain id. A different id means a different chain.</p>
+      </section>
+      <footer>
+        <p>Experimental open-source software; GALJ is not for sale, has no monetary value, and is not an investment. MIT license. Source and the README: <a href="https://github.com/tshikezsamy-creator/galjoen">github.com/tshikezsamy-creator/galjoen</a>.</p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
